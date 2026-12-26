@@ -1,0 +1,6 @@
+# La base M5 no se puede redistribuir
+datos/
+*.csv
+*.zip
+*.xlsx
+*.pbix
