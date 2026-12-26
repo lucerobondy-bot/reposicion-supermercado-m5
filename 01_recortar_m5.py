@@ -6,7 +6,7 @@ Antes de ejecutar, coloca en  datos/crudos/  estos 3 archivos de Kaggle:
     sales_train_evaluation.csv   sell_prices.csv   calendar.csv
 
 Ejecutar:   pip install pandas
-            python scripts/01_recortar_m5.py
+            python 01_recortar_m5.py
 """
 from pathlib import Path
 import sys
@@ -16,7 +16,9 @@ TIENDA = "CA_1"        # puedes cambiarla: CA_1..CA_4, TX_1..TX_3, WI_1..WI_3
 CATEGORIA = "FOODS"
 MESES = 12
 
-BASE = Path(__file__).resolve().parents[1] / "datos"
+AQUI = Path(__file__).resolve().parent
+# funciona si el script está dentro de "scripts" o junto a la carpeta "datos"
+BASE = (AQUI.parent if AQUI.name == "scripts" else AQUI) / "datos"
 CRUDOS = BASE / "crudos"
 
 # 1. Comprobar que los archivos y las columnas son los esperados

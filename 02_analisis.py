@@ -5,7 +5,7 @@ REAL:      unidades vendidas, precios, fechas.
 SUPUESTO:  lead time y nivel de servicio (la base no los trae).
 NO EXISTE: stock actual. Por eso no se calcula rotación ni qué pedir hoy.
 
-Ejecutar desde la carpeta proyecto-m5:   python scripts/02_analisis.py
+Ejecutar después del paso 1:   python 02_analisis.py
 """
 from pathlib import Path
 import numpy as np
@@ -23,7 +23,9 @@ CV_X, CV_Y = 0.50, 1.00        # XYZ: límites de variación semanal
 FRECUENCIA_MIN, RACHA_MIN = 0.85, 5   # regla de "posible quiebre"
 DIAS_RECIENTES = 56            # 8 semanas, para detectar cambios de ritmo
 
-BASE = Path(__file__).resolve().parents[1] / "datos"
+AQUI = Path(__file__).resolve().parent
+# funciona si el script está dentro de "scripts" o junto a la carpeta "datos"
+BASE = (AQUI.parent if AQUI.name == "scripts" else AQUI) / "datos"
 SALIDA = BASE / "procesados"
 SALIDA.mkdir(parents=True, exist_ok=True)
 
